@@ -27,7 +27,7 @@ Meridian Global Group is fictional, all data is synthetic and every role is simu
 | Built with | Java 8. Java 21, Spring Boot and PostgreSQL. Python standard library and SQLite for the gate and the app |
 | AI used | none in the services. An AI model wrote both of them. No claim is made about developer speed |
 | Outside cost | $0 |
-| Tests | 272 in Python: 185 unit, 9 contract, 39 integration, 9 browser with accessibility checks, 4 for the Results Explorer page, and 26 that run the two loyalty services. 290 more in Java, 82 for the old service and 208 for the new one (`reports/stage-26/java_tests.json`) |
+| Tests | 273 in Python: 186 unit, 9 contract, 39 integration, 9 browser with accessibility checks, 4 for the Results Explorer page, and 26 that run the two loyalty services. 290 more in Java, 82 for the old service and 208 for the new one (`reports/stage-26/java_tests.json`) |
 | CI | nine jobs on every push: lint, tests and audit on Python 3.11 and 3.12, rebuild of the saved results, browser, Results Explorer, both loyalty services, container, links, secret scan |
 | Status | built and tested on one computer. No independent person has reviewed it. All rights reserved: you may read and fork it on GitHub. See [`LICENSE`](LICENSE) |
 
@@ -75,7 +75,7 @@ flowchart LR
 | [`meridian/`](meridian) | the gate, the runner, and the local app that shows a saved run |
 
 This is one stage of a larger portfolio, and "stage 26" in file names means this migration. The capacity plan is the file that stage 25, a workforce planner, exports.
-It is synthetic and rests on assumptions. One loyalty case is a labelled stand-in for stage 28, which is not published. Stage 30 will read the export.
+It is synthetic and rests on assumptions. One loyalty case comes from the synthetic export of stage 28, a stage about daily operations that is not published. Only that one file of it is here. Stage 30 will read the export.
 
 More: [diagrams and rules](docs/stages/26/ARCHITECTURE.md), [API contract](docs/API_CONTRACT.md), [decisions and reasons](docs/DECISIONS.md), [security](SECURITY.md).
 
@@ -187,7 +187,7 @@ With Docker, `docker build -t loyalty-migration .` and `docker run --rm loyalty-
 - 170 records and 12 made-up members say nothing about speed or size.
 - The old service was written for this project. "Old" is a role in the story.
 - The member directory and the event broker are mocks, and the services have no sign-in.
-- The libraries of the new service are [listed](loyalty/libraries.csv) but not scanned for known flaws yet.
+- The 46 libraries of the new service were scanned once, on 2026-12-26: no published flaw ([`library_scan.json`](reports/stage-26/library_scan.json)). A new flaw can appear any day, and nothing scans them again by itself.
 - Crash and reconnect tests depend on timing. On a heavily loaded computer, one of them can fail: the one that brings the database back did so once. It passed on GitHub and when the tests ran alone.
 - The weeks, wages and capacity plans are assumptions.
 - Personas are not sign-in. Do not put this on a network.

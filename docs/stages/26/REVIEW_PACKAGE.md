@@ -12,7 +12,7 @@ What to inspect, area by area. The company is fictional, all data is synthetic a
 | Operations | [Operations](OPERATIONS.md), [retirement plan](RETIREMENT_PLAN.md), [first day](ONBOARDING.md) | `test_directory_unavailable_posts_nothing`, `test_one_open_condition_is_enough_to_keep_the_old_service`, scenarios 16 to 18 | hosting, alerts, a real member directory or broker |
 | Leadership | [Decision memo](DECISION_MEMO.md), [`decisions.json`](../../../exports/stage-26/decisions.json) | `test_recommender_cannot_approve_release` | approval inside a real company. The people and the disagreements are simulated |
 | Public portfolio | [README](../../../README.md), [walkthrough](WALKTHROUGH.md), [presentation script](PRESENTATION_SCRIPT.md) | the snapshot scan and the link check in CI | a recording. The script is not one |
-| Release hygiene | [Security](../../../SECURITY.md), [inventory](OPEN_SOURCE_INVENTORY.md), [changelog](../../../CHANGELOG.md) | `test_inventory_is_complete`, the secret scan in CI | known flaws in the Java libraries. They are not scanned yet |
+| Release hygiene | [Security](../../../SECURITY.md), [inventory](OPEN_SOURCE_INVENTORY.md), [changelog](../../../CHANGELOG.md) | `test_inventory_is_complete`, `test_every_library_was_scanned`, the secret scan in CI | flaws published after 2026-12-26, and flaws in the images and the Java runtime |
 
 One AI model wrote the rules, the hand-worked records, both services, the gate and the tests, in separate sessions. Passing them is not independent proof.
 
@@ -26,7 +26,8 @@ One AI model wrote the rules, the hand-worked records, both services, the gate a
 
 ## Known limits
 
-- One input is a stand-in, labelled SIMULATED ONLY: the loyalty case of Stage 28. The capacity plan is Stage 25's real export, and that rests on assumptions.
+- The capacity plan is Stage 25's real export and the loyalty case is Stage 28's. Both are synthetic, and the plan rests on assumptions.
+- Crash and reconnect tests depend on timing. On a heavily loaded computer, one of them can fail: the one that brings the database back did so once. It passed on GitHub and when the tests ran alone.
 - The saved run belongs to one computer. CI builds and runs both services again on another one.
 - Personas are not sign-in, and the loyalty services have none.
 

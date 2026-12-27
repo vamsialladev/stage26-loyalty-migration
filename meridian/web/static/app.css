@@ -88,3 +88,4 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(-
 }
 @media (prefers-reduced-motion: no-preference) { a, button { transition: background-color .15s, color .15s; } }
 @media (min-width: 60rem) { th.wide { min-width: 13rem; } }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border: 1px solid var(--line, currentColor); border-radius: 8px; font-size: .9rem; }

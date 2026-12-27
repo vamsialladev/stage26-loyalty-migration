@@ -26,7 +26,7 @@ def store(db: Database, body: dict[str, Any]) -> dict[str, Any]:
     missing = [k for k in REQUIRED if k not in body]
     if missing:
         raise EvidenceError(f"{body.get('evidence_id')}: missing {', '.join(missing)}")
-    labels.check(body["origin"], body["status"])
+    labels.label(body["origin"], body["status"], body.get("note"))
     with db.tx() as c:
         have = c.execute("SELECT body, validity FROM evidence WHERE evidence_id = ?", (body["evidence_id"],)).fetchone()
         if have and have["validity"] == "withdrawn":
