@@ -225,6 +225,19 @@ def test_inventory_is_complete():
     assert all(f"<artifactId>{r['library']}</artifactId>" in pom for r in rows if r["direct"] == "yes")
 
 
+def test_every_library_was_scanned():
+    """The saved scan is about these libraries, by checksum, and it could find flaws where there are some."""
+    from meridian.stages import s26_inventory, s26_scan
+    rows, saved = s26_inventory.listed(), json.loads(s26_scan.report().read_text(encoding="utf-8"))
+    bom = {c["purl"].split("?")[0]: {h["content"] for h in c["hashes"] if h["alg"] == "SHA-256"}
+           for c in json.loads(s26_scan.BOM.read_text(encoding="utf-8"))["components"]}
+    assert all(bom[s26_scan.purl(r)] == {r["sha256"]} for r in rows)
+    flawed = {f["library"] for f in saved["findings"]}
+    assert saved["libraries_scanned"] == len(rows) and saved["libraries_with_known_flaws"] == len(flawed)
+    assert all(r["known_flaws"] == f"none found {saved['date']}" for r in rows if s26_scan.purl(r) not in flawed)
+    assert set(saved["control_flaws_found"]) == set(s26_scan.KNOWN_BAD) and all(saved["control_flaws_found"].values())
+
+
 def test_one_source_has_one_checksum_on_every_system(tmp_path):
     # Windows puts "a.txt" before "B.txt" and Linux does not. Then a run saved on one was out of date on the other.
     for name in ("a.txt", "B.txt", "c/D.txt", "C.txt"):

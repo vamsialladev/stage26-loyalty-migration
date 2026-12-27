@@ -1,7 +1,7 @@
 {
  "boundary": "Meridian Global Group consolidated (internal transfers eliminated)",
  "code_dirty": false,
- "code_revision": "7ff2c63748dc150d270dfaa0ea7b99fc1a93ef83",
+ "code_revision": "ff78f3c55bcce69d77b628e84b3104681fb3078c",
  "contract_run": {
   "producer_command": "python -m meridian contract",
   "recorded_at": "2026-12-26T20:36:43Z",
@@ -43,15 +43,10 @@
    "count": 12,
    "name": "evidence.json",
    "record_type": "evidence",
-   "sha256": "a8f3a129d8b0a02ca3f1182b27c175272f4d23fbf9a6f30f9a2ef8394a30dbf6"
+   "sha256": "536a2a22bf4ec8516fd541ca77d2e75efe6a9b79996e7dac0b95283486c0ffec"
   }
  ],
- "fixture_inputs": [
-  {
-   "file": "fixtures/upstream/stage-28/loyalty_cases.json",
-   "replace_with_stage": 28
-  }
- ],
+ "fixture_inputs": [],
  "generated_at": "2027-01-04T09:00:00Z",
  "inputs": [
   {
@@ -64,7 +59,7 @@
     {
      "count": 9,
      "name": "evidence.json",
-     "sha256": "5acc3d2f1a343872bfd05f567cdd91df0c19eef40b5ac447e57fb09a2846d21e"
+     "sha256": "3d0c75a3a101f3c24baf48dc0ac5af58da2fd95583b636be5ae53a6954a3c154"
     }
    ],
    "source": "exports/stage-25",
@@ -74,14 +69,14 @@
   {
    "files": [
     {
-     "count": 1,
+     "count": 120,
      "name": "loyalty_cases.json",
-     "sha256": "3e3927da34604792e53ba352b502ee72b4d536da512784488573755407123bb3"
+     "sha256": "7a9dfd27970c4237945782a901051df15b4b4a17a6922ea70de8c4f85af51107"
     }
    ],
-   "source": "fixtures/upstream/stage-28/loyalty_cases.json",
+   "source": "exports/stage-28/loyalty_cases.json",
    "stage": 28,
-   "status": "SIMULATED ONLY"
+   "status": "real local export"
   }
  ],
  "period": "FY2027",

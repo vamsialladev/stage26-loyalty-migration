@@ -20,8 +20,25 @@ python -m meridian.stages.s26_inventory
 
 Pinned by digest in [`s26_docker.py`](../../../meridian/stages/s26_docker.py), so everybody runs the same bytes: Maven with Java 8 and with Java 21, Eclipse Temurin 8 and 21 to run, PostgreSQL 17.
 
+## Known flaws
+
+**Scanned on 2026-12-26: 46 libraries, no published flaw.** The result is in [`library_scan.json`](../../../reports/stage-26/library_scan.json), and each row of the list has the date. It needs Docker, and a network for the first part:
+
+```
+python -m meridian.stages.s26_scan
+```
+
+| Tool | Version | License | What it does here |
+|---|---|---|---|
+| [CycloneDX Maven plugin](https://github.com/CycloneDX/cyclonedx-maven-plugin) | 2.9.3 | Apache License 2.0 | writes the [standard list](../../../loyalty/bom.cdx.json). All 46 names and checksums must match ours |
+| [OSV-Scanner](https://github.com/google/osv-scanner) | 2.8.1 | Apache License 2.0 | compares that list with the published flaws of Maven libraries, on this computer and without a network |
+| [Spotless](https://github.com/diffplug/spotless) with google-java-format 2.0.0 | 3.12.0 | Apache License 2.0 | counts files with another layout. 67 of 77 differ. Layout is not a flaw, and no file was changed |
+
+An empty result can also mean a broken scan. So the same scan must find flaws in two old libraries. It found 8 in Log4j 2.14.1 and 37 in Tomcat 11.0.0.
+
+**Not covered:** the container images, the Java runtime, libraries that only the tests use, Maven's plugins, and flaws that nobody has published yet. No job repeats the scan, so it gets older every day.
+
 ## Not done yet
 
-- **Known flaws are not scanned.** The list says so in every row. The tools for it (CycloneDX and OSV-Scanner) wait for the owner's approval.
 - **Support dates are not checked.**
 - Nobody with legal training has read the licenses.

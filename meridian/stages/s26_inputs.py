@@ -73,7 +73,7 @@ def capacity(folder: Path | None = None, now: str | None = None) -> dict[str, An
 
 def loyalty_case() -> dict[str, Any]:
     """Only the case ID and its points are taken. The generator of the fixed batch reads the same file."""
-    folder, _ = source(28)
+    folder = paths.ROOT / "exports" / "stage-28"  # only this one file of that stage is here
     if not (folder / "loyalty_cases.json").exists():
         folder = paths.UPSTREAM_FIXTURES / "stage-28"
     raw = (folder / "loyalty_cases.json").read_bytes().replace(b"\r\n", b"\n")

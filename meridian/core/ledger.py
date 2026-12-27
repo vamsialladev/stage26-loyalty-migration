@@ -5,6 +5,7 @@ Forecasts and observations are never added together: `total` needs the kind.
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from meridian.core import evidence
@@ -61,6 +62,12 @@ def add_benefit(db: Database, *, benefit_id: str, owner: str, initiative_id: str
                         (fp, benefit_id)).fetchone()
         if dup:
             raise LedgerError(f"duplicate benefit: already recorded as {dup['benefit_id']}")
+        # The hash knows the type. The same hours recorded again as cash are still the same hours.
+        same = [" ".join(p.split()).casefold() for p in (process, metric, population, period)]
+        for r in c.execute("SELECT body FROM benefits").fetchall():
+            b = json.loads(r["body"])
+            if [" ".join(b[k].split()).casefold() for k in ("process", "metric", "population", "period")] == same:
+                raise LedgerError(f"duplicate benefit: already recorded as {b['benefit_id']}")
         c.execute("INSERT INTO benefits VALUES (?,?,?,?,?,?)",
                   (benefit_id, owner, initiative_id, type_, fp, canonical(body)))
     return body

@@ -29,7 +29,7 @@ stores anything, no key, no database and no sign-in.
 - **There is no sign-in.** Anyone at this computer can pick any persona. That is why the server listens on `127.0.0.1` only.
 - The loyalty services have no sign-in either. They run in containers for a test and listen on `127.0.0.1` only. The database password is random, made for one run and never saved.
 - The drill setting (`LOYALTY_DRILL`) can make the new service wrong or crash it. A real service must not have it.
-- The libraries of the new service are [listed](loyalty/libraries.csv) but **not scanned for known flaws yet**.
+- The 46 libraries of the new service are [listed](loyalty/libraries.csv) and were scanned on 2026-12-26 with OSV-Scanner: no published flaw ([`library_scan.json`](reports/stage-26/library_scan.json)). Not covered: the container images, the Java runtime, libraries that only the tests use, and Maven's plugins. The scan runs by hand: `python -m meridian.stages.s26_scan`.
 - The database file is not encrypted. The app refuses edits to the history, but someone with the file could remove that protection.
 - There is no rate limit and no session expiry.
 - A reason is stored as it is typed. The forms do not look for personal data in it, so nobody should type any.

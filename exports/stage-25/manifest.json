@@ -2,7 +2,7 @@
  "active_plan_id": "PLN-250001",
  "boundary": "Meridian Global Group consolidated (internal transfers eliminated)",
  "code_dirty": false,
- "code_revision": "7dfc34f11442f40982d87b47d68ee7e9d2bb0473",
+ "code_revision": "127403208318ac396e296a19d7c79df0c4c19319",
  "currency": "USD",
  "data_version": "workforce-1.0",
  "division": "Enterprise Technology",
@@ -29,52 +29,41 @@
    "count": 4,
    "name": "decisions.json",
    "record_type": "decisions",
-   "sha256": "56e9eb2afc2d615c10b09f6612837f0be9a76c95755ae91c00b4ede3bcdeb533"
+   "sha256": "f97ce539c468bd6fe3f77cf51595d8ea897abe1dfb167b41acd85e9b02811c27"
   },
   {
    "count": 9,
    "name": "evidence.json",
    "record_type": "evidence",
-   "sha256": "5acc3d2f1a343872bfd05f567cdd91df0c19eef40b5ac447e57fb09a2846d21e"
+   "sha256": "3d0c75a3a101f3c24baf48dc0ac5af58da2fd95583b636be5ae53a6954a3c154"
   }
  ],
- "fixture_inputs": [
-  {
-   "file": "fixtures/upstream/stage-21/funding_limits.json",
-   "replace_with_stage": 21,
-   "why": "Stage has not been built"
-  },
-  {
-   "file": "fixtures/upstream/stage-27/cost_assumptions.json",
-   "replace_with_stage": 27,
-   "why": "Stage has not been built"
-  }
- ],
+ "fixture_inputs": [],
  "generated_at": "2027-01-04T09:00:00Z",
  "inputs": [
   {
    "files": [
     {
-     "count": 1,
+     "count": 4,
      "name": "funding_limits.json",
-     "sha256": "cb536412b30feef24a9ef42c3f4e0889e1b8c96eb0566378a2367fcc8503b0ff"
+     "sha256": "cd60441434404d3df1e08e0056186fb7ba98107db7aadf4a79966a0df67aa058"
     }
    ],
-   "source": "fixtures/upstream/stage-21/funding_limits.json",
+   "source": "exports/stage-21/funding_limits.json",
    "stage": 21,
-   "status": "SIMULATED ONLY"
+   "status": "real local export"
   },
   {
    "files": [
     {
-     "count": 1,
+     "count": 2,
      "name": "cost_assumptions.json",
-     "sha256": "f52e35ff9dcf9478f9a2e6dd819475e30afa371a277bb8282b088672d76a487d"
+     "sha256": "9f230e6b3684c0a0bdd2964a8295f7c49b6dc8fafea317f080abbb7d518f2260"
     }
    ],
-   "source": "fixtures/upstream/stage-27/cost_assumptions.json",
+   "source": "exports/stage-27/cost_assumptions.json",
    "stage": 27,
-   "status": "SIMULATED ONLY"
+   "status": "real local export"
   }
  ],
  "parent_id": "SCN-FY27-GROUP",

@@ -1,7 +1,7 @@
 """The open-source inventory of the new loyalty service: `python -m meridian.stages.s26_inventory` (needs Docker).
 
-The list is read from the program that was built, and each license from the library's own Maven file. What nobody has
-checked says so: known flaws have not been scanned.
+The list is read from the program that was built, and each license from the library's own Maven file. Writing it again
+sets every row to "not scanned yet": run `python -m meridian.stages.s26_scan` after it.
 """
 
 from __future__ import annotations

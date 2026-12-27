@@ -45,43 +45,45 @@ Any other unverified figure still stops the snapshot. The owner decided this on 
 ## Stage 26, the loyalty migration
 
 Drafted on 2026-12-26 by an AI coding assistant. The owner approved the plan, the loyalty rules and the downloads before the build.
-**All 14 decisions: approved by Vamsi on 2026-12-26.**
+**All 14 decisions: approved by Vamsi on 2026-12-26.** The first public version numbered them D-26-01 to D-26-14.
 
-**D-26-01. Two real services, and Java only in containers.** The old one runs on Java 8 and the new one on Java 21 with PostgreSQL. A simulated old service
+**D-126. Two real services, and Java only in containers.** The old one runs on Java 8 and the new one on Java 21 with PostgreSQL. A simulated old service
 would prove nothing about an old runtime. Nothing is installed on the computer. The rest of the app stays standard-library Python.
 
-**D-26-02. The demo shows a saved run.** `contract` needs Docker, and `demo` does not. The saved run holds checksums of both services, the fixed records and the
+**D-127. The demo shows a saved run.** `contract` needs Docker, and `demo` does not. The saved run holds checksums of both services, the fixed records and the
 runner. If one of them changes, `demo` refuses the run, so an old result cannot stand in for new code.
 
-**D-26-03. The gate compares and knows no rule.** If it could calculate points, it could share a mistake with a service. It compares files to the byte.
+**D-128. The gate compares and knows no rule.** If it could calculate points, it could share a mistake with a service. It compares files to the byte.
 
-**D-26-04. No tolerance.** One record with two answers stops a release. A small share of differences would hide which member has the wrong points.
+**D-129. No tolerance.** One record with two answers stops a release. A small share of differences would hide which member has the wrong points.
 
-**D-26-05. Two writers who could not see each other.** One session wrote the old service, another the new one, a third worked out 50 records from the rules. The two
+**D-130. Two writers who could not see each other.** One session wrote the old service, another the new one, a third worked out 50 records from the rules. The two
 writers had the same rules, contract page and input files. The contract page showed the expected totals of the 120 records, but no answer for a single record. The same
 AI model was behind all three, and the documents say so. That lowers the risk of one shared mistake and does not remove it.
 
-**D-26-06. The faults ship as switches.** The new service has five planted faults and two crash points behind one setting, off by default. The health check shows
+**D-131. The faults ship as switches.** The new service has five planted faults and two crash points behind one setting, off by default. The health check shows
 which one is on, and the gate keeps it with the run. A separate faulty copy of the program could drift away from the real one.
 
-**D-26-07. Members move, not stores.** A split by store would give one balance two writers. A record that names another member's record goes to the service that
+**D-132. Members move, not stores.** A split by store would give one balance two writers. A record that names another member's record goes to the service that
 knows it first.
 
-**D-26-08. State travels in the old format, both ways.** The way back then needs no new tool, and it can be compared to the byte.
+**D-133. State travels in the old format, both ways.** The way back then needs no new tool, and it can be compared to the byte.
 
-**D-26-09. Expiry is 24 calendar months, not 730 days.** The two differ when a leap day lies in between. The eight cases in the rules do not show it, so two
+**D-134. Expiry is 24 calendar months, not 730 days.** The two differ when a leap day lies in between. The eight cases in the rules do not show it, so two
 more records do.
 
-**D-26-10. A stand-in until the real export exists.** Stage 26 was built with stand-ins for Stages 25 and 28, labelled SIMULATED ONLY. Stage 25 was merged first, and
-its real export replaced the stand-in without a change to the code. The loyalty case of Stage 28 is still a stand-in.
+**D-135. A stand-in until the real export exists.** Stage 26 was built with stand-ins for Stages 25 and 28, labelled SIMULATED ONLY. Stage 25 was merged first and
+Stage 28 later. Their real exports replaced the stand-ins without a change to the code. The stand-ins stay for an empty output folder.
 
-**D-26-11. A release log of its own.** An approval, a decline and an appeal are events that nobody can edit. The person who recommended cannot decide.
+**D-136. A release log of its own.** An approval, a decline and an appeal are events that nobody can edit. The person who recommended cannot decide.
 
-**D-26-12. No claim about developer speed.** An AI model wrote this stage, and nobody did the same work without it. The program refuses to give out a figure.
+**D-137. No claim about developer speed.** An AI model wrote this stage, and nobody did the same work without it. The program refuses to give out a figure.
 
-**D-26-13. No check for known flaws yet.** The tools for it need a download that the owner has not approved. The inventory says "not scanned yet" in every row.
+**D-138. The libraries are scanned, and a person decides about a change.** At first this decision said that no check was done, because the tools needed a download. Vamsi approved three tools
+on 2026-12-26: CycloneDX lists the libraries, OSV-Scanner compares the list with published flaws without a network, and Spotless counts files with another layout. They run in containers only.
+The scan reports. It never changes a library. It must also find the flaws of two old libraries that are known to be bad, or its result is refused.
 
-**D-26-14. The Java version is no reason for the move.** The plan expected the old service to fail on Java 21. It runs there and gives the same answers to the 120 records (expiry was not tried there). We did not
+**D-139. The Java version is no reason for the move.** The plan expected the old service to fail on Java 21. It runs there and gives the same answers to the 120 records (expiry was not tried there). We did not
 change the program to fit the story. "Keep it, and run it on Java 21" is now one of the options, and the fallback if nobody can show a saving.
 
 ## About this public copy
