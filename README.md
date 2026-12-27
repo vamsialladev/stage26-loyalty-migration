@@ -10,7 +10,7 @@ Meridian Global Group is fictional, all data is synthetic and every role is simu
 
 **Demo video:** [watch it on the case study page](https://vamsialla.com/projects/loyalty-migration.html#demo) (AI-narrated, with captions and a transcript). To click through the steps yourself, use the [offline walkthrough](docs/stages/26/WALKTHROUGH.md).
 
-**Live app:** not hosted. The app is a local demo, and two commands start it, with nothing to install. See [Run locally](#run-locally). The read-only Results Explorer is in [`explorer/`](explorer/).
+**Live app:** not hosted. The app is a local demo, and two commands start it, with nothing to install. See [Run locally](#run-locally). The read-only [Results Explorer is live](https://stage26-loyalty-migration-explorer.streamlit.app/) (free hosting: may take about 30 seconds to wake). Its code is in [`explorer/`](explorer/).
 
 **Case study:** [vamsialla.com/projects/loyalty-migration.html](https://vamsialla.com/projects/loyalty-migration.html)
 
@@ -188,6 +188,7 @@ With Docker, `docker build -t loyalty-migration .` and `docker run --rm loyalty-
 - The old service was written for this project. "Old" is a role in the story.
 - The member directory and the event broker are mocks, and the services have no sign-in.
 - The libraries of the new service are [listed](loyalty/libraries.csv) but not scanned for known flaws yet.
+- Crash and reconnect tests depend on timing. On a heavily loaded computer, one of them can fail: the one that brings the database back did so once. It passed on GitHub and when the tests ran alone.
 - The weeks, wages and capacity plans are assumptions.
 - Personas are not sign-in. Do not put this on a network.
 - The pages were tested in Chromium only. No screen-reader user has tested them.
