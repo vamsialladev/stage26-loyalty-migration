@@ -1,0 +1,219 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, synthetic data. No AI model is called.
+
+[[figure]]
+id = "records-that-differ"
+group = "decision"
+label = "Records with two answers"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.0.records_that_differ", "records.0.records"]
+show = "{} of {}"
+expect = "0 of 120"
+result = "PASS"
+note = "Both services got the same 120 fixed records."
+
+[[figure]]
+id = "planted-rounding"
+group = "decision"
+label = "With a planted rounding mistake"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.2.records_that_differ", "records.2.records"]
+show = "{} of {}"
+expect = "14 of 120"
+result = "STOPPED"
+note = "Each service still agreed with its own totals. The gate named all 14 records."
+
+[[figure]]
+id = "engineer-time"
+group = "decision"
+label = "Engineer time"
+file = "reports/stage-26/business_case.json"
+fields = ["as_planned.engineer_time_minor"]
+fmt = "usd"
+expect = "$328,846"
+note = "Time, not extra cash. The engineers are in the budget of the capacity plan, which nobody has approved yet. Part of that team is not hired yet."
+
+[[figure]]
+id = "saving-needed"
+group = "decision"
+label = "Must save a year"
+file = "reports/stage-26/business_case.json"
+fields = ["as_planned.saving_needed_each_year_minor.3"]
+fmt = "usd"
+expect = "$109,615"
+result = "OPEN"
+note = "To pay back in 3 years. Nobody has shown this saving yet."
+
+[[figure]]
+id = "hand-worked"
+group = "same"
+label = "Extra records with two answers"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.1.records_that_differ", "records.1.records"]
+show = "{} of {}"
+expect = "0 of 50"
+result = "PASS"
+note = "An AI model worked out these answers from the rules, in a session that did not see the services."
+
+[[figure]]
+id = "posted"
+group = "same"
+label = "Posted, old and new service"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.0.old.posted", "records.0.new.posted"]
+show = "{} and {}"
+expect = "79 and 79"
+
+[[figure]]
+id = "ignored"
+group = "same"
+label = "Ignored as repeats, old and new service"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.0.old.ignored", "records.0.new.ignored"]
+show = "{} and {}"
+expect = "8 and 8"
+
+[[figure]]
+id = "rejected"
+group = "same"
+label = "Rejected, old and new service"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.0.old.rejected", "records.0.new.rejected"]
+show = "{} and {}"
+expect = "33 and 33"
+
+[[figure]]
+id = "points"
+group = "same"
+label = "Points posted, old and new service"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.0.old.points_posted", "records.0.new.points_posted"]
+show = "{} and {}"
+expect = "13,205 and 13,205"
+
+[[figure]]
+id = "checks"
+group = "same"
+label = "Checks that passed in the saved run"
+file = "reports/stage-26/acceptance.json"
+fields = ["checks_passed", "checks"]
+show = "{} of {}"
+expect = "150 of 150"
+result = "PASS"
+note = "Both services ran in containers on one computer. 15 of the checks only say that a part of the run finished."
+
+[[figure]]
+id = "points-with-fault"
+group = "faults"
+label = "Points posted with the rounding mistake, old and new service"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.2.old.points_posted", "records.2.new.points_posted"]
+show = "{} and {}"
+expect = "13,205 and 13,159"
+note = "14 wrong answers, and the total moved by only 46 points."
+
+[[figure]]
+id = "fault-twice"
+group = "faults"
+label = "A repeat is posted twice"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.4.records_that_differ", "records.4.records"]
+show = "{} of {}"
+expect = "6 of 120"
+result = "STOPPED"
+
+[[figure]]
+id = "fault-reversal"
+group = "faults"
+label = "An early reversal is dropped"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.6.records_that_differ", "records.6.records"]
+show = "{} of {}"
+expect = "6 of 120"
+result = "STOPPED"
+
+[[figure]]
+id = "fault-order-120"
+group = "faults"
+label = "The checks run in another order, on the 120 records"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.8.records_that_differ", "records.8.records"]
+show = "{} of {}"
+expect = "0 of 120"
+result = "OPEN"
+note = "The 120 records alone miss this mistake."
+
+[[figure]]
+id = "fault-order-hand"
+group = "faults"
+label = "The same mistake, on the 50 extra records"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.9.records_that_differ", "records.9.records"]
+show = "{} of {}"
+expect = "2 of 50"
+result = "STOPPED"
+note = "Two records with two mistakes each find it. That is why both sets are needed."
+
+[[figure]]
+id = "fault-overdraft"
+group = "faults"
+label = "A redemption may exceed the balance"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.10.records_that_differ", "records.10.records"]
+show = "{} of {}"
+expect = "4 of 120"
+result = "STOPPED"
+
+[[figure]]
+id = "generated-change"
+group = "faults"
+label = "A wrong change that an AI model wrote"
+file = "exports/stage-26/parity_results.json"
+fields = ["records.12.records_that_differ", "records.12.records"]
+show = "{} of {}"
+expect = "14 of 120"
+result = "STOPPED"
+note = "It was kept on purpose, to try the gate. It posted, ignored and rejected as many records as the right version."
+
+[[figure]]
+id = "weeks"
+group = "cost"
+label = "Engineer-weeks, as planned"
+file = "reports/stage-26/business_case.json"
+fields = ["weeks"]
+expect = "90"
+status = "unverified"
+note = "An assumption from the capacity plan."
+
+[[figure]]
+id = "saving-needed-less"
+group = "cost"
+label = "Must save a year, if the work takes 20% less"
+file = "reports/stage-26/business_case.json"
+fields = ["rows.0.saving_needed_each_year_minor.3"]
+fmt = "usd"
+expect = "$87,692"
+note = "To pay back in 3 years."
+
+[[figure]]
+id = "saving-needed-more"
+group = "cost"
+label = "Must save a year, if the work takes 20% more"
+file = "reports/stage-26/business_case.json"
+fields = ["rows.2.saving_needed_each_year_minor.3"]
+fmt = "usd"
+expect = "$131,538"
+note = "To pay back in 3 years."
+
+[[figure]]
+id = "saving-shown"
+group = "cost"
+label = "Saving shown so far"
+file = "reports/stage-26/business_case.json"
+fields = ["saving"]
+fmt = "usd"
+expect = "not known yet"
+status = "unverified"
+result = "OPEN"
+note = "Nobody has the running cost of the old service."

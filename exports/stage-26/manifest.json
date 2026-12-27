@@ -1,0 +1,94 @@
+{
+ "boundary": "Meridian Global Group consolidated (internal transfers eliminated)",
+ "code_dirty": false,
+ "code_revision": "7ff2c63748dc150d270dfaa0ea7b99fc1a93ef83",
+ "contract_run": {
+  "producer_command": "python -m meridian contract",
+  "recorded_at": "2026-12-26T20:36:43Z",
+  "sources": {
+   "contract": "9a4d5c98bc803ba4530185aca82538662b63d1a1805a217e4ccb9f416c25edc8",
+   "legacy": "b2deb843bbfa4db0535b7f72f5b1eab223af58f91f36b829dc99fefd9dff66d2",
+   "modern": "eab938acd69bf204333b096137375266ff4dfd1403645372d8998e7982b31645",
+   "runner": "0514b4ba42735c6673b52b086453caa1a0b0839a85a27b82ff96762c3f3fba6b"
+  }
+ },
+ "currency": "USD",
+ "data_version": "loyalty-1.0",
+ "files": [
+  {
+   "count": 16,
+   "name": "parity_results.json",
+   "record_type": "parity_results",
+   "sha256": "8e31b1205324830a4558966f91c9b4e169115457e3abbd1361108091f5d8b40a"
+  },
+  {
+   "count": 6,
+   "name": "remaining_risks.json",
+   "record_type": "remaining_risks",
+   "sha256": "6c446ffe41487ecd43a6e99f68aa2d4067d67b4ee5563372877ab770c454134a"
+  },
+  {
+   "count": 5,
+   "name": "wave_plan.json",
+   "record_type": "wave_plan",
+   "sha256": "9e80f26967e4db0d4602a8202acc76b34c0b8134741f1a61f42107d2dfe85c21"
+  },
+  {
+   "count": 4,
+   "name": "decisions.json",
+   "record_type": "decisions",
+   "sha256": "7af23a5244d954710f89cbf2dd4dea2cc4f8accabd93aec1af36d24bbda6b29c"
+  },
+  {
+   "count": 12,
+   "name": "evidence.json",
+   "record_type": "evidence",
+   "sha256": "a8f3a129d8b0a02ca3f1182b27c175272f4d23fbf9a6f30f9a2ef8394a30dbf6"
+  }
+ ],
+ "fixture_inputs": [
+  {
+   "file": "fixtures/upstream/stage-28/loyalty_cases.json",
+   "replace_with_stage": 28
+  }
+ ],
+ "generated_at": "2027-01-04T09:00:00Z",
+ "inputs": [
+  {
+   "files": [
+    {
+     "count": 5,
+     "name": "capacity_plan.json",
+     "sha256": "99386aaec6e4ea1bbe50b412110b942d32287215a907fc722f925c41c4600e4d"
+    },
+    {
+     "count": 9,
+     "name": "evidence.json",
+     "sha256": "5acc3d2f1a343872bfd05f567cdd91df0c19eef40b5ac447e57fb09a2846d21e"
+    }
+   ],
+   "source": "exports/stage-25",
+   "stage": 25,
+   "status": "real local export"
+  },
+  {
+   "files": [
+    {
+     "count": 1,
+     "name": "loyalty_cases.json",
+     "sha256": "3e3927da34604792e53ba352b502ee72b4d536da512784488573755407123bb3"
+    }
+   ],
+   "source": "fixtures/upstream/stage-28/loyalty_cases.json",
+   "stage": 28,
+   "status": "SIMULATED ONLY"
+  }
+ ],
+ "period": "FY2027",
+ "policy_version": "rules-1.0",
+ "producer_command": "python -m meridian demo",
+ "scenario_id": "SCN-FY27-BASE",
+ "schema_version": "1.0",
+ "seed": 20270104,
+ "stage": 26
+}
